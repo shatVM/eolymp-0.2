@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>Повідомлення користувачів</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="/style.css">
+  
+</head>
+<body>
+  <nav>
+    <div class="nav-wrapper blue darken-2">
+      <a href="/" class="brand-logo" style="margin-left:1em;">Eolymp</a>
+      <ul id="nav-mobile" class="right hide-on-med-and-down">
+  <!-- <li><a href="/tasks">Задачі</a></li> -->
+          <!-- Час оновлення буде підставлятись через JS -->
+        <li class="nav-update-block">
+          <span id="last-update" style="color:#fff; margin-right:0.5em;">Оновлення...</span>
+          <span style="color:#fff; margin-right:0.5em;">Інтервал:</span>
+          <label style="color:#fff; margin-right:0.5em;">
+            <input name="nav-interval" type="radio" id="nav-interval-1" value="1" class="with-gap" />
+            <span style="color:#fff;">1 хв</span>
+          </label>
+          <label style="color:#fff; margin-right:0.5em;">
+            <input name="nav-interval" type="radio" id="nav-interval-5" value="5" class="with-gap" />
+            <span style="color:#fff;">5 хв</span>
+          </label>
+        </li>
+        <li class="nav-add-user-block">
+          <input id="add-user-input" type="text" placeholder="ID нового користувача" style="height:2em; margin-right:0.5em;"><button id="add-user-btn" class="btn green" style="height:2.5em; line-height:2.5em; padding:0 1em;">Додати</button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  <div class="container">
+  <h3 class="center-align">Рішення користувачів eolymp</h3>
+  <div class="row" id="user-cards"></div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script>
+    window.USER_LIST = {{{json users}}};
+  </script>
+  <script src="/user-cards.js"></script>
+</body>
+<script>
+  // Poll for user data every 5s
+  let lastUpdate = '';
+  let lastUsersState = '';
+  function pollUsers() {
+    fetch('/api/users-data')
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('last-update').textContent = 'Оновлено: ' + (data.lastUpdate || '—');
+        // ...Toast notifications for new tasks видалено...
+        // Only re-render users if changed
+        const usersState = JSON.stringify(data.users);
+        if (window.renderCollapsible && Array.isArray(data.users) && usersState !== lastUsersState) {
+          window.renderCollapsible(data.users);
+          lastUsersState = usersState;
+        }
+      });
+  }
+  setInterval(pollUsers, 5000);
+</script>
+</body>
+</html>

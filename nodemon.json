@@ -1,0 +1,3 @@
+{
+  "ignore": ["users-state.json", "user-stats/*","users.json"]
+}

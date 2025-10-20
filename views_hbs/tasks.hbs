@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>Виконані задачі</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .card-task-list { max-height: 350px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-wrapper blue darken-2">
+      <a href="/" class="brand-logo" style="margin-left:1em;">Eolymp</a>
+      <ul id="nav-mobile" class="right hide-on-med-and-down">
+        <li><a href="/tasks">Задачі</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="container">
+    <h3 class="center-align">Виконані задачі</h3>
+    <div class="row" id="task-cards"></div>
+    <script>
+      window.TASK_LIST = {{{json tasks}}};
+    </script>
+    <script src="/task-cards.js"></script>
+    </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>
